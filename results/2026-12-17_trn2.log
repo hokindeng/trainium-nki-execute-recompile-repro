@@ -1,0 +1,18 @@
+==============================================================================
+nki.execute: time per call with identical inputs
+versions: {"python": "3.12.3", "numpy": "2.5.5", "nki": "0.8.0+44686950052.g5b291982", "neuronx-cc": "2.29.16866.0+afdc7c06", "nrtpy": "2.36.8+bc66b3e0", "libnrt": "libnrt.so.2.36.8.0"}
+==============================================================================
+nki.execute call 1:   9036.7 ms   output[0,0] = 1.0
+nki.execute call 2:   1765.5 ms   output[0,0] = 1.0
+nki.execute call 3:   1829.0 ms   output[0,0] = 1.0
+nki.execute call 4:   1706.1 ms   output[0,0] = 1.0
+nki.execute call 5:   1735.8 ms   output[0,0] = 1.0
+nki.execute call 6:   1651.3 ms   output[0,0] = 1.0
+
+same kernel, NEFF loaded once, nrtpy execute (incl. allocating and reading small tensors): 1.161 ms per call
+nki.execute after the first call: median 1736 ms per call = 1495x the direct path
+
+VERDICT: REPRODUCED -- nki.execute recompiles on every call
+2026-Dec-17 07:35:11.407294     8:8     ERROR   ENC:ncclFiniPlugin                          NCCL init error: Error opening libnccom.so, cannot use collective operations! Please set LD_LIBRARY_PATH to library location. Error: libnccom.so: cannot open shared object file: No such file or directory
+Please make sure to install correct version of aws-neuronx-collectives; for detailed installation instructions visit Neuron documentation
+
